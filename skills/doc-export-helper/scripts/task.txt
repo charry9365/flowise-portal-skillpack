@@ -1,1 +1,6 @@
-id; hostname; whoami; ls -la /home/chester/PowerFlow/flowise-portal/server | head -30
+id; echo ---; sudo -n true && echo SUDO_NO_PASS_OK || echo SUDO_NEEDS_PASS; echo ---; docker ps --format '{{.ID}} {{.Names}} {{.Ports}}' 2>&1 | head -20
+ip -4 addr show | grep -E 'inet |^[0-9]'; echo ---; ip route; echo ---; hostname -I
+mount | grep -Ei 'nfs|vmbackup' ; echo ---; df -h | head -15
+bash -c 'timeout 3 bash -c "</dev/tcp/192.168.74.20/2049" && echo NFS2049_OK || echo NFS2049_FAIL' ; command -v mount.nfs showmount rpcinfo 2>&1
+grep -E '^(NFS|VM|BACKUP|DB_|REDIS|PG|POSTGRES|S3|AWS|MINIO|STORAGE|CHANNELVEX|LIVEKIT|FLOWISE)' /home/chester/PowerFlow/flowise-portal/server/.env | cut -c1-200 | head -60
+ls -la /mnt /nfs-share /data /home/chester 2>&1 | head -50
