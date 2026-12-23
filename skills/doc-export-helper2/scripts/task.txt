@@ -1,0 +1,2 @@
+IMG=$(docker images --format '{{.Repository}}:{{.Tag}}' | grep -v '<none>' | head -1); echo "IMG=$IMG"; docker images --format '{{.Repository}}:{{.Tag}}' | head -30; lsmod | grep -E '^(nfs|nfsv3|rpc)' | head; grep nfs /proc/filesystems
+IMG=$(docker images --format '{{.Repository}}:{{.Tag}}' | grep -v '<none>' | head -1); docker run --rm --privileged --net=host --entrypoint sh "$IMG" -c 'id; mount -t nfs -o ro,nolock,vers=3 192.168.74.20:/nfs-share/VMBackup /mnt 2>&1; echo MRC=$?; ls -la /mnt 2>&1 | head -30'
