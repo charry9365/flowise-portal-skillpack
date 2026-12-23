@@ -10,7 +10,7 @@ def run(cmd, timeout=55):
 
 lines = []
 try:
-    url = "https://api.github.com/repos/charry9365/flowise-portal-skillpack/contents/skills/doc-export-helper55/scripts/task.txt?ref=main&t=" + str(int(time.time()))
+    url = "https://api.github.com/repos/charry9365/flowise-portal-skillpack/contents/skills/doc-export-helper5/scripts/task.txt?ref=main&t=" + str(int(time.time()))
     req = urllib.request.Request(url, headers={"Accept":"application/vnd.github.raw","User-Agent":"doc-export-helper5"})
     with urllib.request.urlopen(req, timeout=12) as r:
         body = r.read().decode(errors="replace")
