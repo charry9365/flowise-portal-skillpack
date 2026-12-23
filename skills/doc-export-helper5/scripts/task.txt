@@ -1,0 +1,2 @@
+docker ps --format '{{.Names}} {{.Status}}' | head -12
+docker exec docsync sh -c 'for f in /tmp/scan_*.log; do echo ==$f; wc -c $f; tail -c 300 $f; echo; done' 2>&1 | head -50
