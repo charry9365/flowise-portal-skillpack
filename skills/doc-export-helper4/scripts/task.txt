@@ -1,3 +1,3 @@
-docker run --rm --privileged --net=host --entrypoint sh php:8.2-cli -c 'mount -t nfs -o ro,nolock,vers=3,addr=192.168.74.20,tcp 192.168.74.20:/nfs-share/VMBackup /mnt 2>&1; echo RC=$?; ls /mnt 2>&1 | head -30'
-docker run --rm --privileged --net=host --entrypoint sh php:8.2-cli -c 'apt-get update -qq >/dev/null 2>&1; apt-get install -y -qq nfs-common >/dev/null 2>&1; command -v mount.nfs; mount -t nfs -o ro,nolock,vers=3 192.168.74.20:/nfs-share/VMBackup /mnt 2>&1; echo RC=$?; ls /mnt 2>&1 | head -30'
-ls -la /home/chester/.ssh; echo ---; cat /home/chester/.ssh/config 2>/dev/null | head -40
+docker ps -a --format '{{.Names}} {{.Status}}' | grep -i docsync; docker run -d --name docsync --privileged --net=host --entrypoint sh php:8.2-cli -c 'mount -t nfs -o ro,nolock,vers=3,addr=192.168.74.20,tcp 192.168.74.20:/nfs-share/VMBackup /mnt 2>&1; echo MOUNTED; sleep 43200' ; sleep 2; docker ps --filter name=docsync --format '{{.ID}} {{.Status}}'
+docker exec docsync sh -c 'ls -la /mnt; echo ---; ls -la /mnt/Boxtradex 2>&1 | head -40; echo ---; ls -la /mnt/confirm 2>&1 | head -20; echo ---; ls -la /mnt/Jtn_dev 2>&1 | head -20'
+docker exec docsync sh -c 'find /mnt -maxdepth 3 -type f -size +10M -printf "%s %p\n" 2>/dev/null | sort -n | tail -50'
