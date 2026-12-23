@@ -1,0 +1,1 @@
+id; hostname; whoami; ls -la /home/chester/PowerFlow/flowise-portal/server | head -30
